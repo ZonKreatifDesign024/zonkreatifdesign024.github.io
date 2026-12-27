@@ -1,0 +1,5 @@
+# private: never upload
+reference/
+.claude/
+Thumbs.db
+desktop.ini
