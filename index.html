@@ -433,6 +433,7 @@ footer ul{display:flex;flex-wrap:wrap;gap:4px 20px}footer a{text-decoration:none
 .ch{display:flex;align-items:center;gap:12px;padding:12px 14px;background:linear-gradient(100deg,#c30f16,#8f0a10);color:#fff}
 .ch img{width:38px}.ch b{font:600 1.03rem/1.2 var(--disp);display:block}.ch small{opacity:.95;font-size:.84rem}
 .ch button{margin-left:auto;width:44px;height:44px;display:grid;place-items:center}
+.qc{display:flex;gap:8px;padding:12px 14px 0;flex:none}.qc .btn{flex:1;justify-content:center}
 .log{flex:1;overflow:auto;padding:16px;display:flex;flex-direction:column;gap:10px;overscroll-behavior:contain}
 .m{max-width:86%;padding:10px 14px;border-radius:14px;background:var(--glass);border:1px solid var(--line);white-space:pre-line;font-size:.96rem;animation:pop .3s var(--ease);overflow-wrap:anywhere}
 .m.me{align-self:flex-end;background:var(--red);border-color:var(--red);color:#fff}
@@ -914,6 +915,7 @@ footer ul{display:flex;flex-wrap:wrap;gap:4px 20px}footer a{text-decoration:none
 
 <section id="chat" role="dialog" aria-label="ZKD design assistant" hidden>
   <div class="ch"><img src="assets/logo-white.webp" width="38" height="38" alt="" loading="lazy"><div><b>ZKD Assistant</b><small>Automated answers. English or BM.</small></div><button type="button" id="chatX" aria-label="Close assistant"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <div class="qc"><a class="btn pri sm" data-wa="Hi Zon Kreatif Design, I would like to ask about a design project." href="https://wa.me/60188703207" target="_blank" rel="noopener">WhatsApp</a><a class="btn sm" data-ms="Hi Zon Kreatif Design, I would like to ask about a design project." href="https://m.me/ZoneKreatifDesign024" target="_blank" rel="noopener">Messenger</a></div>
   <div class="log" id="log" role="log" aria-live="polite"></div>
   <div class="qr" id="qr"></div>
   <form class="cf" id="cf"><input class="in" id="cq" aria-label="Your question" placeholder="Type a question" maxlength="200" autocomplete="off"><button class="btn pri sm" type="submit">Ask</button></form>
@@ -925,6 +927,7 @@ footer ul{display:flex;flex-wrap:wrap;gap:4px 20px}footer a{text-decoration:none
 /* ============ YOUR DETAILS: change these to update every button ============ */
 const CONFIG = {
   whatsapp: '60188703207',                 // [YOUR_WHATSAPP_NUMBER], country code first, digits only
+  messenger: 'ZoneKreatifDesign024',       // [YOUR_FACEBOOK_PAGE_NAME]
   email: 'zonekreatifdesign@gmail.com'     // [YOUR_EMAIL]
 };
 /* ========================================================================== */
@@ -935,7 +938,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 let trMsg=t=>t; /* replaced when the visitor reads in BM, so WhatsApp messages match */
 const wa=t=>`https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(trMsg(t))}`;
 const mail=(s,b)=>`mailto:${CONFIG.email}?subject=${encodeURIComponent(trMsg(s))}&body=${encodeURIComponent(trMsg(b))}`;
-$$('[data-wa]').forEach(a=>a.href=wa(a.dataset.wa));
+const quickLinks=()=>{$$('[data-wa]').forEach(a=>a.href=wa(a.dataset.wa));$$('[data-ms]').forEach(a=>a.href=`https://m.me/${CONFIG.messenger}?text=${encodeURIComponent(trMsg(a.dataset.ms))}`)};quickLinks();
 $$('[data-mail]').forEach(a=>{a.href='mailto:'+CONFIG.email;a.textContent=CONFIG.email});
 $('#yr').textContent=new Date().getFullYear();
 
@@ -1416,7 +1419,7 @@ const lang=(()=>{
     if(v)try{await load()}catch(e){return toast('Bahasa Melayu could not load. Please check your connection.')}
     on=v;mo.disconnect();root.classList.toggle('bm',v);root.lang=v?'ms-MY':'en-MY';document.title=v?'Pereka Grafik di Labuan | Zon Kreatif Design':enTitle;$('#lang').setAttribute('aria-label',v?'Switch to English':'Tukar ke Bahasa Melayu');$('#offer').hidden=true;
     if(save)try{localStorage.setItem('zkd-lang',v?'bm':'en')}catch(e){}
-    trMsg=v?t=>t.split('\n').map(tr).join('\n'):t=>t;$$('[data-wa]').forEach(a=>a.href=wa(a.dataset.wa));
+    trMsg=v?t=>t.split('\n').map(tr).join('\n'):t=>t;quickLinks();
     $$('.svl').forEach(a=>{a.dataset.en=a.dataset.en||a.getAttribute('href');a.setAttribute('href',v?'pereka-grafik-labuan.html':a.dataset.en)});
     $(`input[name=vl][value=${v?'ms':'en'}-MY]`).checked=true;
     visit(document.body);drawNames();if($('#est .res'))drawEst();if($('#briefOut .doc')){quiet=true;$('#briefForm').requestSubmit();quiet=false}
